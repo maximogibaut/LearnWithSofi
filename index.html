@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sofi y Aylu · Clases particulares</title>
-<meta name="description" content="Clases particulares con Sofi y Aylen. Elegí tu profe, elegí el día y contanos qué necesitás: tu pedido le llega por mail y coordinan por ahí.">
+<meta name="description" content="Clases particulares online con Sofi y Aylen, $17.000 la hora. Elegí tu profe, elegí el día y contanos qué necesitás: tu pedido le llega por mail y coordinan por ahí.">
 <meta name="theme-color" content="#7b3fe4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='32' r='20' fill='%237b3fe4'/%3E%3Ccircle cx='40' cy='32' r='20' fill='%23f0569f' fill-opacity='.85'/%3E%3C/svg%3E">
 <style>
@@ -68,7 +68,13 @@ button{cursor:pointer;background:none;border:0}
 .hero h1 .u{position:relative;white-space:nowrap}
 .hero h1 .u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible}
 .lead{font-size:1.12rem;color:var(--mut);max-width:520px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);font-weight:500;font-size:.95rem}
+.fact i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vio-l);color:var(--vio)}
+.fact+.fact i{background:var(--pink-l);color:var(--pink-d)}
+.fact svg{width:18px;height:18px}
+.fact b{font-weight:700}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .mini{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:.92rem;color:var(--mut);font-weight:500}
 .mini span{display:inline-flex;align-items:center;gap:8px}
 .mini b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid var(--vio-m);color:var(--vio);font-size:.78rem}
@@ -117,7 +123,10 @@ h2 em{font-style:normal;color:var(--vio)}
 .aylen .pill{background:var(--pink-l);color:var(--pink-d)}
 .pcard h3{font-size:1.4rem;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.2}
 .pcard p{color:var(--mut);font-size:.96rem}
-.pcard .btn{margin-top:18px;min-height:46px;padding:0 20px;font-size:.95rem}
+.pcard .meta{margin-top:10px;font-size:.9rem;font-weight:500;color:var(--vio-d)}
+.pcard.aylen .meta{color:var(--pink-d)}
+.pcard .meta b{font-weight:700}
+.pcard .btn{margin-top:16px;min-height:46px;padding:0 20px;font-size:.95rem}
 
 /* cómo funciona */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
@@ -191,7 +200,11 @@ textarea.f{min-height:110px;resize:vertical}
 .bad.cal .grid7{border-radius:14px;box-shadow:0 0 0 2px #f39ab9}
 
 .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:22px 28px;border-radius:var(--r);background:linear-gradient(135deg,var(--vio-l),var(--pink-l));border:1px solid var(--line)}
-.sum{font-size:.98rem;color:var(--mut);min-width:0}
+.sumw{min-width:0}
+.sum{font-size:.98rem;color:var(--mut)}
+.pr{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.88rem;color:var(--mut)}
+.pr svg{width:16px;height:16px;color:var(--vio);flex:none}
+.pr b{color:var(--vio-d)}
 .sum b{color:var(--ink)}
 .send .btn{min-height:56px;padding:0 30px}
 .send .note2{width:100%;font-size:.84rem;color:var(--mut);margin-top:-6px}
@@ -244,6 +257,10 @@ textarea.f{min-height:110px;resize:vertical}
   .note svg{width:48px;height:36px}
   .hero .wrap{gap:22px}
   .duo{order:-1;max-width:420px;aspect-ratio:1/0.9}
+  .facts{gap:6px;margin-top:18px}
+  .fact{font-size:.86rem;gap:7px;padding:5px 11px 5px 5px}
+  .fact i{width:30px;height:30px}
+  .fact svg{width:16px;height:16px}
   .cal-chip{display:none}
   .ctas .btn{flex:1 1 auto}
 }
@@ -279,6 +296,10 @@ textarea.f{min-height:110px;resize:vertical}
       <span class="kick">Clases particulares</span>
       <h1>Aprendé con <span class="s u">Sofi<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 25 2, 60 2, 98 6" fill="none" stroke="#f0569f" stroke-width="4" stroke-linecap="round"/></svg></span> y <span class="a">Aylen</span></h1>
       <p class="lead">Elegí con quién querés aprender, elegí el día y contanos qué necesitás. Tu pedido le llega por mail a tu profe y ella te responde para coordinar.</p>
+      <div class="facts">
+        <span class="fact"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg></i><span>Clases <b>online</b></span></span>
+        <span class="fact"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span><b>$17.000</b> la hora</span></span>
+      </div>
       <div class="ctas">
         <a href="#reservar" class="btn btn-p">Reservá tu clase →</a>
         <a href="#profes" class="btn btn-g">Conocé a las profes</a>
@@ -314,6 +335,7 @@ textarea.f{min-height:110px;resize:vertical}
           <span class="pill">Inglés</span>
           <h3>Sofía Ambrosio</h3>
           <p>Estudia el Traductorado Público, Literario y Científico-Técnico de Inglés y le quedan solo 3 materias para recibirse.</p>
+          <p class="meta">Online · <b>$17.000</b> la hora</p>
           <a href="#reservar" class="btn btn-p" data-pick="sofi">Reservar con Sofi</a>
         </div>
       </article>
@@ -323,6 +345,7 @@ textarea.f{min-height:110px;resize:vertical}
           <span class="pill">Profesorado</span>
           <h3>Aylen Rodríguez</h3>
           <p>Estudia el Profesorado y te acompaña a preparar tus exámenes y a entender los temas que más te cuestan.</p>
+          <p class="meta">Online · <b>$17.000</b> la hora</p>
           <a href="#reservar" class="btn btn-p" data-pick="aylen">Reservar con Aylen</a>
         </div>
       </article>
@@ -408,7 +431,10 @@ textarea.f{min-height:110px;resize:vertical}
       </div>
 
       <div class="send">
-        <p class="sum" id="sum" aria-live="polite">Elegí tu profe y el día para armar tu pedido.</p>
+        <div class="sumw">
+          <p class="sum" id="sum" aria-live="polite">Elegí tu profe y el día para armar tu pedido.</p>
+          <p class="pr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg><span>Clase online · <b>$17.000</b> la hora</span></p>
+        </div>
         <button type="submit" class="btn btn-p" id="go">Enviar pedido por mail →</button>
         <p class="note2">Se abre tu mail con el mensaje listo: solo tocás «Enviar».</p>
       </div>
@@ -434,7 +460,7 @@ textarea.f{min-height:110px;resize:vertical}
 <footer class="foot">
   <div class="wrap">
     <a class="logo" href="#inicio"><i aria-hidden="true"></i><span><b>Sofi</b> y <b class="a">Aylu</b></span></a>
-    <p>Clases particulares con Sofi y Aylen · © <span id="yr"></span></p>
+    <p>Clases particulares online con Sofi y Aylen · © <span id="yr"></span></p>
     <a href="#reservar" class="btn btn-g">Reservá tu clase</a>
   </div>
 </footer>
