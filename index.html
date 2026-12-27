@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofi y Aylu · Clases particulares</title>
-<meta name="description" content="Clases particulares online con Sofi y Aylen, $17.000 la hora. Elegí tu profe, elegí el día y contanos qué necesitás: tu pedido le llega por mail y coordinan por ahí.">
+<title>Sofi y Aylu · Clases de inglés 100% online</title>
+<meta name="description" content="Clases particulares de inglés 100% online con Sofi y Aylen. Elegí tu profe, el día y el horario: una clase a $17.000 o packs con descuento. Tu pedido le llega por mail.">
 <meta name="theme-color" content="#7b3fe4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='32' r='20' fill='%237b3fe4'/%3E%3Ccircle cx='40' cy='32' r='20' fill='%23f0569f' fill-opacity='.85'/%3E%3C/svg%3E">
 <style>
@@ -123,6 +123,13 @@ h2 em{font-style:normal;color:var(--vio)}
 .aylen .pill{background:var(--pink-l);color:var(--pink-d)}
 .pcard h3{font-size:1.4rem;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.2}
 .pcard p{color:var(--mut);font-size:.96rem}
+.strip{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 20px;background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff;font-size:.9rem;font-weight:500;line-height:1.35;text-align:center}
+.strip svg{width:18px;height:18px;flex:none}
+.strip b{font-weight:700}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.feats span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.feats svg{width:13px;height:13px;color:var(--vio)}
+.pcard.aylen .feats svg{color:var(--pink-d)}
 .pcard .meta{margin-top:10px;font-size:.9rem;font-weight:500;color:var(--vio-d)}
 .pcard.aylen .meta{color:var(--pink-d)}
 .pcard .meta b{font-weight:700}
@@ -173,7 +180,7 @@ h2 em{font-style:normal;color:var(--vio)}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .wd{text-align:center;font-size:.76rem;font-weight:600;color:var(--mut);padding:4px 0}
 .dd{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:500;font-size:.95rem;transition:background .15s,color .15s,box-shadow .15s}
-.dd:not(:disabled):hover{background:var(--vio-l);color:var(--vio-d)}
+.dd:not(:disabled):not([aria-pressed="true"]):hover{background:var(--vio-l);color:var(--vio-d)}
 .dd:disabled{color:#c9bfd8;cursor:default}
 .dd.today{box-shadow:inset 0 0 0 1.5px var(--vio-m)}
 .dd[aria-pressed="true"]{background:linear-gradient(135deg,var(--vio),var(--pink));color:#fff;box-shadow:0 8px 18px -8px rgba(123,63,228,.7)}
@@ -197,7 +204,7 @@ textarea.f{min-height:110px;resize:vertical}
 .err{display:none;margin-top:6px;color:#c8265f;font-size:.84rem;font-weight:500}
 .bad .err{display:block}
 .bad .f,.bad .pick .po{border-color:#f39ab9}
-.bad.cal .grid7{border-radius:14px;box-shadow:0 0 0 2px #f39ab9}
+.bad.cal .days{border-radius:14px;box-shadow:0 0 0 2px #f39ab9}
 
 .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:22px 28px;border-radius:var(--r);background:linear-gradient(135deg,var(--vio-l),var(--pink-l));border:1px solid var(--line)}
 .sumw{min-width:0}
@@ -233,7 +240,75 @@ textarea.f{min-height:110px;resize:vertical}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+/* precios */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.pc{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh2)}
+.pc.hl{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--vio),var(--pink)) border-box;box-shadow:var(--sh)}
+.pc .off{position:absolute;top:-13px;right:22px;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,var(--vio),var(--pink));color:#fff;font-size:.8rem;font-weight:700}
+.pc h3{font-size:1.15rem;letter-spacing:-.01em}
+.pc .amt{font-size:2.5rem;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:12px 0 4px}
+.pc .per{color:var(--vio-d);font-weight:600;font-size:.92rem}
+.pc p{color:var(--mut);font-size:.95rem;margin-top:12px;flex:1}
+.pc .btn{margin-top:22px;width:100%}
+.hrs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:30px;color:var(--mut);font-size:.95rem}
+.hrs span{display:inline-flex;align-items:center;gap:8px}
+.hrs svg{width:18px;height:18px;color:var(--vio);flex:none}
+.hrs b{color:var(--ink);font-weight:600}
+
+/* reservar: profe de a tres, planes, día y horario */
+.pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.po .two-ph{position:relative;width:64px;height:64px;flex:none}
+.po .two-ph img{position:absolute;width:44px;height:44px;border-radius:13px;border:2px solid #fff}
+.po .two-ph img:first-child{left:0;top:0;object-position:50% 18%}
+.po .two-ph img:last-child{right:0;bottom:0;object-position:50% 10%}
+.po.cual:has(input:checked){border-color:var(--vio);background:linear-gradient(135deg,var(--vio-l),var(--pink-l))}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pl{position:relative;display:block;padding:16px 18px;border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.pl input{position:absolute;opacity:0;pointer-events:none}
+.pl strong{display:block;font-size:1rem;line-height:1.3}
+.pl .pp{display:block;font-weight:700;font-size:1.3rem;letter-spacing:-.02em;margin-top:4px}
+.pl small{display:block;color:var(--mut);font-size:.84rem;line-height:1.35}
+.pl .off{position:absolute;top:14px;right:14px;font-size:.74rem;font-weight:700;color:var(--pink-d);background:var(--pink-l);padding:3px 9px;border-radius:999px}
+.pl:hover{border-color:var(--vio-m)}
+.pl:has(input:checked){border-color:var(--vio);background:var(--vio-l);box-shadow:0 0 0 4px rgba(123,63,228,.1)}
+.pl:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:3px}
+.dsl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.slots-h{font-size:1.02rem;margin-bottom:12px}
+.sg+.sg{margin-top:14px}
+.sgl{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sl{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.95rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.sl small{font-weight:500;font-size:.72rem;color:var(--mut);margin-top:2px}
+.sl:not(:disabled):not([aria-pressed="true"]):hover{border-color:var(--vio-m);background:var(--vio-l)}
+.sl[aria-pressed="true"]{background:linear-gradient(135deg,var(--vio),var(--pink));border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(123,63,228,.7)}
+.sl[aria-pressed="true"] small{color:#fff}
+.sl:disabled{cursor:default;color:#b3a7c6;background:#f7f3fc;border-style:dashed;text-decoration:line-through}
+.sl:disabled small{text-decoration:none;color:#b3a7c6}
+.sl-empty{color:var(--mut);font-size:.92rem;padding:18px;border-radius:14px;background:var(--soft);border:1.5px dashed var(--line)}
+.picks{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.picks-h{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.94rem;margin-bottom:10px}
+.picks-h span{color:var(--vio-d)}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.pk{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 5px 0 14px;border-radius:999px;background:var(--vio-l);color:var(--vio-d);font-weight:600;font-size:.88rem}
+.pk button{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--vio-d)}
+.pk button:hover{background:#fff}
+.pk button svg{width:14px;height:14px}
+.pk-none{color:var(--mut);font-size:.9rem}
+.pnote{margin-top:10px;font-size:.84rem;color:var(--mut)}
+.sl-note{margin-top:10px;font-size:.84rem;color:var(--mut)}
+.pnote:empty{display:none}
+.hint{margin-top:10px;font-size:.86rem;color:var(--pink-d);font-weight:500}
+.hint:empty{display:none}
+.dd{position:relative}
+.dd.has::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--pink)}
+.dd[aria-pressed="true"].has::after{background:#fff}
+.dd.full:disabled{text-decoration:line-through}
+.sumw{min-width:0}
+
+
 @media(max-width:980px){
+  .prices{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto;gap:26px}
+  .dsl{grid-template-columns:minmax(0,1fr);gap:24px}
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
   .duo{height:auto;aspect-ratio:1/0.86;max-width:560px;width:100%;margin-inline:auto}
   .pgrid{grid-template-columns:minmax(0,1fr)}
@@ -248,6 +323,8 @@ textarea.f{min-height:110px;resize:vertical}
   .pcard{grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px}
   .pcard h3{font-size:1.2rem}
   .pick{grid-template-columns:minmax(0,1fr)}
+  .plans{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pc{padding:26px 22px 22px}
   .two{grid-template-columns:minmax(0,1fr)}
   .box{padding:20px}
   .send{padding:20px}
@@ -278,11 +355,14 @@ textarea.f{min-height:110px;resize:vertical}
 </head>
 <body>
 
+<div class="strip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg><span><b>Todas las clases son 100% online:</b> las tomás desde tu casa, con la compu o el celular.</span></div>
+
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Sofi y Aylu, inicio"><i aria-hidden="true"></i><span><b>Sofi</b> y <b class="a">Aylu</b></span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#profes">Las profes</a>
+      <a href="#precios">Precios</a>
       <a href="#como">Cómo funciona</a>
       <a href="#reservar" class="btn btn-p">Reservá tu clase</a>
     </nav>
@@ -293,11 +373,11 @@ textarea.f{min-height:110px;resize:vertical}
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <span class="kick">Clases particulares</span>
+      <span class="kick">Clases de inglés · 100% online</span>
       <h1>Aprendé con <span class="s u">Sofi<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 25 2, 60 2, 98 6" fill="none" stroke="#f0569f" stroke-width="4" stroke-linecap="round"/></svg></span> y <span class="a">Aylen</span></h1>
-      <p class="lead">Elegí con quién querés aprender, elegí el día y contanos qué necesitás. Tu pedido le llega por mail a tu profe y ella te responde para coordinar.</p>
+      <p class="lead">Clases particulares de inglés online, desde donde estés. Elegí con quién querés aprender, elegí el día y contanos qué necesitás: tu pedido le llega por mail a tu profe y ella te responde para coordinar.</p>
       <div class="facts">
-        <span class="fact"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg></i><span>Clases <b>online</b></span></span>
+        <span class="fact"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg></i><span><b>100% online</b></span></span>
         <span class="fact"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span><b>$17.000</b> la hora</span></span>
       </div>
       <div class="ctas">
@@ -306,15 +386,15 @@ textarea.f{min-height:110px;resize:vertical}
       </div>
       <div class="mini" aria-label="Cómo se reserva">
         <span><b>1</b>Elegí profe</span>
-        <span><b>2</b>Elegí el día</span>
+        <span><b>2</b>Elegí día y horario</span>
         <span><b>3</b>Te responde por mail</span>
       </div>
     </div>
     <div class="duo" aria-hidden="true">
       <div class="ph s1"><img src="assets/img/sofi.webp" alt="" width="820" height="965"></div>
       <div class="ph s2"><img src="assets/img/aylen.webp" alt="" width="574" height="718"></div>
-      <span class="tag t1"><i></i>Sofi · Inglés</span>
-      <span class="tag t2"><i></i>Aylen · Profesorado</span>
+      <span class="tag t1"><i></i>Sofi · Traductorado de Inglés</span>
+      <span class="tag t2"><i></i>Aylen · Profesorado de Inglés</span>
       <div class="note hand">¿rendís pronto?<svg viewBox="0 0 62 46"><path d="M50 4 C 54 22, 40 36, 12 38" fill="none" stroke="#d23b84" stroke-width="2.6" stroke-linecap="round"/><path d="M20 30 L 11 38 L 21 44" fill="none" stroke="#d23b84" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="cal-chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><small>Vos elegís</small><b>el día de tu clase</b></span></div>
     </div>
@@ -332,9 +412,10 @@ textarea.f{min-height:110px;resize:vertical}
       <article class="pcard sofi rv">
         <div class="pic"><img src="assets/img/sofi.webp" alt="Sofía Ambrosio" width="820" height="965" loading="lazy"></div>
         <div>
-          <span class="pill">Inglés</span>
+          <span class="pill">Traductorado de Inglés</span>
           <h3>Sofía Ambrosio</h3>
           <p>Estudia el Traductorado Público, Literario y Científico-Técnico de Inglés y le quedan solo 3 materias para recibirse.</p>
+          <div class="feats"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3 años de experiencia</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Todas las edades</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Todos los niveles</span></div>
           <p class="meta">Online · <b>$17.000</b> la hora</p>
           <a href="#reservar" class="btn btn-p" data-pick="sofi">Reservar con Sofi</a>
         </div>
@@ -342,9 +423,10 @@ textarea.f{min-height:110px;resize:vertical}
       <article class="pcard aylen rv">
         <div class="pic"><img src="assets/img/aylen.webp" alt="Aylen Rodríguez" width="574" height="718" loading="lazy"></div>
         <div>
-          <span class="pill">Profesorado</span>
+          <span class="pill">Profesorado de Inglés</span>
           <h3>Aylen Rodríguez</h3>
-          <p>Estudia el Profesorado y te acompaña a preparar tus exámenes y a entender los temas que más te cuestan.</p>
+          <p>Está en tercer año del Profesorado de Inglés y te acompaña a preparar tus exámenes y a entender los temas que más te cuestan.</p>
+          <div class="feats"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3.er año del Profesorado</span></div>
           <p class="meta">Online · <b>$17.000</b> la hora</p>
           <a href="#reservar" class="btn btn-p" data-pick="aylen">Reservar con Aylen</a>
         </div>
@@ -353,87 +435,133 @@ textarea.f{min-height:110px;resize:vertical}
   </div>
 </section>
 
-<section class="sec" id="como">
+<section class="sec" id="precios">
+  <div class="wrap">
+    <div class="sh c rv">
+      <span class="eye hand">precios</span>
+      <h2>Una clase o <em>un combo</em></h2>
+      <p>Reservá una clase suelta o ahorrá con un pack. Todas las clases son online y duran 1 hora.</p>
+    </div>
+    <div class="prices">
+      <article class="pc rv">
+        <h3>Una clase</h3>
+        <div class="amt">$17.000</div>
+        <span class="per">1 clase de 1 hora</span>
+        <p>Para sacarte una duda puntual o para arrancar y conocernos.</p>
+        <a href="#reservar" class="btn btn-g" data-plan="1">Elegir una clase</a>
+      </article>
+      <article class="pc hl rv">
+        <span class="off">Ahorrás 12%</span>
+        <h3>Pack 4 clases</h3>
+        <div class="amt">$60.000</div>
+        <span class="per">$15.000 la clase · ahorrás $8.000</span>
+        <p>Ideal si rendís pronto: una o dos clases por semana hasta el examen.</p>
+        <a href="#reservar" class="btn btn-p" data-plan="4">Elegir pack 4</a>
+      </article>
+      <article class="pc rv">
+        <span class="off">Ahorrás 26%</span>
+        <h3>Pack 8 clases</h3>
+        <div class="amt">$100.000</div>
+        <span class="per">$12.500 la clase · ahorrás $36.000</span>
+        <p>Para avanzar con continuidad: dos clases por semana durante un mes.</p>
+        <a href="#reservar" class="btn btn-g" data-plan="8">Elegir pack 8</a>
+      </article>
+    </div>
+    <div class="hrs rv">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios: <b>de 9 a 12 h</b> y <b>de 15 a 17 h</b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg>Clases <b>online</b> de 1 hora</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="como">
   <div class="wrap">
     <div class="sh c rv">
       <span class="eye hand">así de fácil</span>
       <h2>Cómo <em>funciona</em></h2>
     </div>
     <div class="steps">
-      <div class="st rv"><h3>Elegí tu profe</h3><p>Sofi o Aylen, según lo que necesites.</p></div>
-      <div class="st rv"><h3>Elegí el día</h3><p>Marcá en el calendario el día que te queda cómodo.</p></div>
-      <div class="st rv"><h3>Contanos qué necesitás</h3><p>Para qué querés la clase y qué temas querés ver. Por ejemplo: «rindo en 2 semanas».</p></div>
-      <div class="st rv"><h3>Seguimos por mail</h3><p>Tu pedido le llega a tu profe y ella te responde para confirmar el horario.</p></div>
+      <div class="st rv"><h3>Elegí tu profe</h3><p>Sofi, Aylen o la que esté libre.</p></div>
+      <div class="st rv"><h3>Elegí cuántas clases</h3><p>Una clase suelta o un pack con descuento.</p></div>
+      <div class="st rv"><h3>Elegí día y horario</h3><p>En el calendario ves los horarios libres: de 9 a 12 h y de 15 a 17 h.</p></div>
+      <div class="st rv"><h3>Seguimos por mail</h3><p>Contanos qué necesitás (por ejemplo «rindo en 2 semanas»). Tu pedido le llega a tu profe y ella te responde para confirmar.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="reservar">
+<section class="sec" id="reservar">
   <div class="wrap">
     <div class="sh c rv">
       <span class="eye hand">tu clase</span>
       <h2>Reservá tu <em>clase</em></h2>
-      <p>Tarda un minuto. Tu profe recibe tu pedido por mail y te responde para coordinar.</p>
+      <p>Tarda un minuto. Las clases son online y duran 1 hora: tu profe recibe tu pedido por mail y te responde para coordinar.</p>
     </div>
 
     <form class="book" id="book" novalidate>
-      <div class="box pick-box" id="f-profe">
+      <div class="box" id="f-profe">
         <div class="bh"><b>1</b><h3>Elegí tu profe</h3></div>
         <div class="pick" role="radiogroup" aria-label="Profe">
-          <label class="po sofi"><input type="radio" name="profe" value="sofi"><img src="assets/img/sofi.webp" alt="" width="820" height="965"><span><strong>Sofi</strong><small>Inglés</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
-          <label class="po aylen"><input type="radio" name="profe" value="aylen"><img src="assets/img/aylen.webp" alt="" width="574" height="718"><span><strong>Aylen</strong><small>Profesorado</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+          <label class="po sofi"><input type="radio" name="profe" value="sofi"><img src="assets/img/sofi.webp" alt="" width="820" height="965"><span><strong>Sofi</strong><small>Traductorado de Inglés</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+          <label class="po aylen"><input type="radio" name="profe" value="aylen"><img src="assets/img/aylen.webp" alt="" width="574" height="718"><span><strong>Aylen</strong><small>Profesorado de Inglés</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
+          <label class="po cual"><input type="radio" name="profe" value="cualquiera"><span class="two-ph" aria-hidden="true"><img src="assets/img/sofi.webp" alt="" width="820" height="965"><img src="assets/img/aylen.webp" alt="" width="574" height="718"></span><span><strong>Cualquiera</strong><small>La que esté libre</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></label>
         </div>
         <p class="err">Elegí con quién querés la clase.</p>
       </div>
 
-      <div class="row2">
-        <div class="box cal" id="f-dia">
-          <div class="bh"><b>2</b><h3>Elegí el día</h3><span class="ok" id="dayTxt" aria-live="polite"></span></div>
-          <div class="cal-h">
-            <button type="button" id="prev" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-            <strong id="mon" aria-live="polite"></strong>
-            <button type="button" id="next" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
-          <div class="grid7" id="wds" aria-hidden="true"></div>
-          <div class="grid7" id="days" role="group" aria-label="Días del mes"></div>
-          <p class="err">Elegí un día en el calendario.</p>
-          <span class="lbl">Horario que preferís <small>(opcional)</small></span>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="turno" value="Mañana"><span>Mañana</span></label>
-            <label class="chip"><input type="radio" name="turno" value="Tarde"><span>Tarde</span></label>
-            <label class="chip"><input type="radio" name="turno" value="Noche"><span>Noche</span></label>
-            <label class="chip"><input type="radio" name="turno" value="Me da igual"><span>Me da igual</span></label>
-          </div>
-          <p class="cal-n">Tu profe te confirma el horario por mail.</p>
+      <div class="box" id="f-plan">
+        <div class="bh"><b>2</b><h3>¿Cuántas clases?</h3></div>
+        <div class="plans" role="radiogroup" aria-label="Cantidad de clases">
+          <label class="pl"><input type="radio" name="plan" value="1" checked><strong>Una clase</strong><span class="pp">$17.000</span><small>1 clase de 1 hora</small></label>
+          <label class="pl"><input type="radio" name="plan" value="4"><span class="off">-12%</span><strong>Pack 4 clases</strong><span class="pp">$60.000</span><small>$15.000 la clase</small></label>
+          <label class="pl"><input type="radio" name="plan" value="8"><span class="off">-26%</span><strong>Pack 8 clases</strong><span class="pp">$100.000</span><small>$12.500 la clase</small></label>
         </div>
+      </div>
 
-        <div class="box" id="f-info">
-          <div class="bh"><b>3</b><h3>Contanos qué necesitás</h3></div>
-          <div class="two">
-            <div id="f-nombre"><label class="lbl" for="nombre">Tu nombre</label><input class="f" id="nombre" name="nombre" autocomplete="name" placeholder="Ej: Martina"><p class="err">Escribí tu nombre.</p></div>
-            <div id="f-mail"><label class="lbl" for="mail">Tu mail</label><input class="f" id="mail" name="mail" type="email" autocomplete="email" inputmode="email" placeholder="tumail@gmail.com"><p class="err">Escribí un mail válido: por ahí te responde tu profe.</p></div>
-          </div>
-          <div id="f-motivo">
-            <span class="lbl">¿Para qué querés la clase?</span>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="motivo" value="Tengo un examen"><span>Tengo un examen</span></label>
-              <label class="chip"><input type="radio" name="motivo" value="Quiero mejorar"><span>Quiero mejorar</span></label>
-              <label class="chip"><input type="radio" name="motivo" value="Tarea o trabajo práctico"><span>Tarea o TP</span></label>
-              <label class="chip"><input type="radio" name="motivo" value="Otro"><span>Otro</span></label>
+      <div class="box cal" id="f-dia">
+        <div class="bh"><b>3</b><h3>Elegí día y horario</h3></div>
+        <div class="dsl">
+          <div id="cal"></div>
+          <div>
+            <h4 class="slots-h" id="slotsH">Horarios</h4>
+            <div id="slots"></div>
+            <p class="sl-note">Los horarios tachados ya están reservados. Tu profe te confirma la clase por mail.</p>
+            <p class="hint" id="hint" aria-live="polite"></p>
+            <div class="picks">
+              <div class="picks-h" id="picksH">Tu clase</div>
+              <div class="plist" id="plist" aria-live="polite"></div>
+              <p class="pnote" id="pnote"></p>
             </div>
-            <p class="err">Elegí una opción.</p>
           </div>
-          <label class="lbl" for="detalle">Contanos un poco más <small>(opcional)</small></label>
-          <input class="f" id="detalle" name="detalle" placeholder="Ej: rindo en 2 semanas">
-          <label class="lbl" for="temas">Temas que querés ver <small>(opcional)</small></label>
-          <textarea class="f" id="temas" name="temas" placeholder="Ej: los temas que entran en el examen, lo que más te cuesta…"></textarea>
         </div>
+        <p class="err">Elegí al menos un día y un horario.</p>
+      </div>
+
+      <div class="box" id="f-info">
+        <div class="bh"><b>4</b><h3>Contanos qué necesitás</h3></div>
+        <div class="two">
+          <div id="f-nombre"><label class="lbl" for="nombre">Tu nombre</label><input class="f" id="nombre" name="nombre" autocomplete="name" placeholder="Ej: Martina"><p class="err">Escribí tu nombre.</p></div>
+          <div id="f-mail"><label class="lbl" for="mail">Tu mail</label><input class="f" id="mail" name="mail" type="email" autocomplete="email" inputmode="email" placeholder="tumail@gmail.com"><p class="err">Escribí un mail válido: por ahí te responde tu profe.</p></div>
+        </div>
+        <div id="f-motivo">
+          <span class="lbl">¿Para qué querés la clase?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="motivo" value="Tengo un examen"><span>Tengo un examen</span></label>
+            <label class="chip"><input type="radio" name="motivo" value="Quiero mejorar"><span>Quiero mejorar</span></label>
+            <label class="chip"><input type="radio" name="motivo" value="Tarea o trabajo práctico"><span>Tarea o TP</span></label>
+            <label class="chip"><input type="radio" name="motivo" value="Otro"><span>Otro</span></label>
+          </div>
+          <p class="err">Elegí una opción.</p>
+        </div>
+        <label class="lbl" for="detalle">Contanos un poco más <small>(opcional)</small></label>
+        <input class="f" id="detalle" name="detalle" placeholder="Ej: rindo en 2 semanas">
+        <label class="lbl" for="temas">Temas que querés ver <small>(opcional)</small></label>
+        <textarea class="f" id="temas" name="temas" placeholder="Ej: present perfect, phrasal verbs, comprensión de textos…"></textarea>
       </div>
 
       <div class="send">
         <div class="sumw">
-          <p class="sum" id="sum" aria-live="polite">Elegí tu profe y el día para armar tu pedido.</p>
-          <p class="pr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg><span>Clase online · <b>$17.000</b> la hora</span></p>
+          <p class="sum" id="sum" aria-live="polite">Elegí tu profe, tus clases y el horario para armar tu pedido.</p>
+          <p class="pr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg><span id="price">Clase online de 1 hora · <b>$17.000</b></span></p>
         </div>
         <button type="submit" class="btn btn-p" id="go">Enviar pedido por mail →</button>
         <p class="note2">Se abre tu mail con el mensaje listo: solo tocás «Enviar».</p>
@@ -460,7 +588,7 @@ textarea.f{min-height:110px;resize:vertical}
 <footer class="foot">
   <div class="wrap">
     <a class="logo" href="#inicio"><i aria-hidden="true"></i><span><b>Sofi</b> y <b class="a">Aylu</b></span></a>
-    <p>Clases particulares online con Sofi y Aylen · © <span id="yr"></span></p>
+    <p>Clases de inglés 100% online con Sofi y Aylen · © <span id="yr"></span></p>
     <a href="#reservar" class="btn btn-g">Reservá tu clase</a>
   </div>
 </footer>
@@ -469,109 +597,223 @@ textarea.f{min-height:110px;resize:vertical}
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Planilla de reservas (Google Sheets) =====
+   La web lee la pestaña «Reservas» de esta planilla para saber qué horarios están ocupados.
+   Tiene que estar compartida como «Cualquier persona con el enlace: Lector».
+   Nunca la compartas como Editor con cualquiera: el código de la planilla se ve en esta página. */
+const PLANILLA='1yG5E3I5sMisb-9CDFsltkmjLHxIVFHZioZlpNyl7tNU';
+
 /* los mails van armados acá (así no quedan escritos tal cual en la página) */
-const PROFES={
-  sofi:{n:'Sofi',m:['sofi09-','live.com'],ph:'Ej: present perfect, phrasal verbs, comprensión de textos…'},
-  aylen:{n:'Aylen',m:['ayluu.rod16','gmail.com'],ph:'Ej: los temas que entran en el examen, lo que más te cuesta…'}
-};
+const PROFES={sofi:{n:'Sofi',m:['sofi09-','live.com']},aylen:{n:'Aylen',m:['ayluu.rod16','gmail.com']}};
+const PLANES={1:{n:'Una clase',q:1,precio:17000},4:{n:'Pack 4 clases',q:4,precio:60000},8:{n:'Pack 8 clases',q:8,precio:100000}};
+const HORAS=[9,10,11,15,16];   /* clases de 9 a 12 y de 15 a 17, de una hora */
+
 const mailOf=k=>PROFES[k].m.join('@');
+const ANY='cualquiera';
+const who=p=>p===ANY?'Sofi o Aylen':PROFES[p].n;
+const whoTo=p=>p===ANY?'Sofi y Aylen':PROFES[p].n;   /* a quién le llega el mail */
+const money=n=>'$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const hl=h=>h+' a '+(h+1)+' h';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const WD=['dom','lun','mar','mié','jue','vie','sáb'];
+const fmtDay=d=>d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const shortDay=d=>WD[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromIso=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const first=addDays(today,1), last=addDays(today,90);   /* se reserva desde mañana y hasta 3 meses */
 
-$('#yr').textContent=new Date().getFullYear();
+$('#yr').textContent=now.getFullYear();
 addEventListener('scroll',()=>$('#top').classList.toggle('sc',scrollY>8),{passive:true});
-
-/* aparecer al bajar */
 const io='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 $$('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
-/* ---------- calendario ---------- */
-const DAY=864e5, now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const first=new Date(today.getTime()+DAY), last=new Date(today.getTime()+90*DAY);   /* desde mañana y hasta 3 meses */
-let view=new Date(first.getFullYear(),first.getMonth(),1), sel=null;
-const fmtDay=d=>d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-$('#wds').innerHTML=['L','M','M','J','V','S','D'].map(w=>'<span class="wd">'+w+'</span>').join('');
-function cal(){
-  $('#mon').textContent=view.toLocaleDateString('es-AR',{month:'long',year:'numeric'}).replace(' de ',' ');
-  const y=view.getFullYear(), m=view.getMonth(), n=new Date(y,m+1,0).getDate(), off=(new Date(y,m,1).getDay()+6)%7;
-  let h='';for(let i=0;i<off;i++)h+='<span></span>';
-  for(let d=1;d<=n;d++){const dt=new Date(y,m,d), dis=dt<first||dt>last, on=sel&&dt.getTime()===sel.getTime();
-    h+='<button type="button" class="dd'+(dt.getTime()===today.getTime()?' today':'')+'" data-d="'+iso(dt)+'"'+(dis?' disabled':'')+' aria-pressed="'+!!on+'" aria-label="'+fmtDay(dt)+'">'+d+'</button>'}
-  $('#days').innerHTML=h;
-  $('#prev').disabled=y===first.getFullYear()&&m===first.getMonth();
-  $('#next').disabled=new Date(y,m+1,1)>last;
+/* ---------- reservas: lo que las profes anotan en la planilla ---------- */
+let RES=new Set(), RES_OK=false;          /* "sofi|2027-01-14|15" */
+const key=(p,d,h)=>p+'|'+d+'|'+h;
+/* con «cualquiera», un horario está ocupado solo si las dos lo tienen reservado */
+const busy=(p,d,h)=>p===ANY?(RES.has(key('sofi',d,h))&&RES.has(key('aylen',d,h))):RES.has(key(p,d,h));
+const fullDay=(p,d)=>HORAS.every(h=>busy(p,d,h));
+const norm=v=>String(v==null?'':v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const txt=c=>c?(c.f!=null?c.f:c.v):'';
+function cellDate(c){
+  if(!c||c.v==null)return '';
+  let m=/^Date\((\d+),(\d+),(\d+)/.exec(c.v);
+  if(m)return iso(new Date(+m[1],+m[2],+m[3]));
+  const t=String(txt(c)).trim();
+  if((m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/.exec(t)))return iso(new Date(+m[3]<100?2000+ +m[3]:+m[3],+m[2]-1,+m[1]));
+  if((m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t)))return m[0];
+  return '';
 }
-$('#prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);cal()});
-$('#next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);cal()});
-$('#days').addEventListener('click',e=>{const b=e.target.closest('.dd');if(!b||b.disabled)return;
-  const [y,m,d]=b.dataset.d.split('-').map(Number);sel=new Date(y,m-1,d);cal();
-  const nb=$('#days [data-d="'+b.dataset.d+'"]');if(nb)nb.focus();
-  $('#f-dia').classList.remove('bad');upd()});
-cal();
+function cellProfes(c){const t=norm(txt(c));
+  if(/^(las dos|las 2|ambas)/.test(t))return ['sofi','aylen'];
+  if(t.startsWith('sof'))return ['sofi'];
+  if(t.startsWith('ayl'))return ['aylen'];
+  return []}
+function cellHoras(c){const t=norm(txt(c));
+  if(/todo/.test(t))return HORAS.slice();
+  const m=/^(\d{1,2})/.exec(t);
+  return m&&HORAS.includes(+m[1])?[+m[1]]:[]}
+async function loadRes(){
+  if(!PLANILLA)return;
+  const r=await fetch('https://docs.google.com/spreadsheets/d/'+PLANILLA+'/gviz/tq?tqx=out:json&headers=1&sheet=Reservas',{cache:'no-store'});
+  if(!r.ok)throw new Error('planilla '+r.status);
+  const t=await r.text(), j=JSON.parse(t.slice(t.indexOf('(')+1,t.lastIndexOf(')')));
+  if(j.status!=='ok'||!j.table)throw new Error('planilla');
+  const s=new Set();
+  (j.table.rows||[]).forEach(row=>{const c=row.c||[], d=cellDate(c[1]);
+    if(d)cellProfes(c[0]).forEach(p=>cellHoras(c[2]).forEach(h=>s.add(key(p,d,h))))});
+  RES=s;RES_OK=true;
+}
 
-/* ---------- formulario ---------- */
+/* ---------- calendario ---------- */
+const ICL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>';
+const ICR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+function makeCal(root,o){
+  root.innerHTML='<div class="cal-h"><button type="button" class="cp" aria-label="Mes anterior">'+ICL+'</button><strong aria-live="polite"></strong><button type="button" class="cn" aria-label="Mes siguiente">'+ICR+'</button></div>'+
+    '<div class="grid7" aria-hidden="true">'+['L','M','M','J','V','S','D'].map(w=>'<span class="wd">'+w+'</span>').join('')+'</div>'+
+    '<div class="grid7 days" role="group" aria-label="Días del mes"></div>';
+  const mon=root.querySelector('strong'), days=root.querySelector('.days'), P=root.querySelector('.cp'), N=root.querySelector('.cn');
+  const c={view:new Date(o.min.getFullYear(),o.min.getMonth(),1)};
+  c.draw=function(){
+    const y=c.view.getFullYear(), m=c.view.getMonth(), n=new Date(y,m+1,0).getDate(), off=(new Date(y,m,1).getDay()+6)%7;
+    mon.textContent=c.view.toLocaleDateString('es-AR',{month:'long',year:'numeric'}).replace(' de ',' ');
+    let h='';for(let i=0;i<off;i++)h+='<span></span>';
+    for(let d=1;d<=n;d++){
+      const dt=new Date(y,m,d), out=dt<o.min||dt>o.max, s=out?{dis:true}:(o.state(dt)||{});
+      h+='<button type="button" class="dd'+(dt.getTime()===today.getTime()?' today':'')+(s.cls?' '+s.cls:'')+'" data-d="'+iso(dt)+'"'+(s.dis?' disabled':'')+' aria-pressed="'+!!s.on+'" aria-label="'+fmtDay(dt)+(s.lab?', '+s.lab:'')+'">'+d+'</button>';
+    }
+    days.innerHTML=h;
+    P.disabled=y===o.min.getFullYear()&&m===o.min.getMonth();
+    N.disabled=new Date(y,m+1,1)>o.max;
+  };
+  c.go=dt=>{c.view=new Date(dt.getFullYear(),dt.getMonth(),1);c.draw()};
+  P.addEventListener('click',()=>{c.view=new Date(c.view.getFullYear(),c.view.getMonth()-1,1);c.draw()});
+  N.addEventListener('click',()=>{c.view=new Date(c.view.getFullYear(),c.view.getMonth()+1,1);c.draw()});
+  days.addEventListener('click',e=>{const b=e.target.closest('.dd');if(!b||b.disabled)return;const ds=b.dataset.d;o.pick(ds);
+    const nb=days.querySelector('[data-d="'+ds+'"]');if(nb)nb.focus()});
+  c.draw();return c;
+}
+
+/* ---------- reserva ---------- */
 const form=$('#book');
 const val=n=>{const c=form.querySelector('[name="'+n+'"]:checked');return c?c.value:''};
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function upd(){
-  const p=val('profe'), t=val('turno');
-  if(p)$('#temas').placeholder=PROFES[p].ph;
-  $('#dayTxt').textContent=sel?cap(fmtDay(sel)):'';
-  $('#go').textContent=p?'Enviar pedido a '+PROFES[p].n+' →':'Enviar pedido por mail →';
-  const parts=[];
-  if(p)parts.push('Clase con <b>'+PROFES[p].n+'</b>');
-  if(sel)parts.push('<b>'+fmtDay(sel)+'</b>');
-  if(t)parts.push(t==='Me da igual'?'cualquier horario':'a la <b>'+t.toLowerCase()+'</b>');
-  $('#sum').innerHTML=parts.length?parts.join(' · '):'Elegí tu profe y el día para armar tu pedido.';
+const profe=()=>val('profe');
+const plan=()=>PLANES[val('plan')||'1'];
+let picks=[], viewDay=null;              /* picks: [{d:"2027-01-14",h:15}] */
+const sortPicks=()=>picks.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.h-b.h);
+const hint=t=>{$('#hint').textContent=t||''};
+
+const cal=makeCal($('#cal'),{min:first,max:last,
+  state:dt=>{const d=iso(dt), p=profe(), f=!!p&&fullDay(p,d), n=picks.filter(x=>x.d===d).length;
+    return {dis:f,on:d===viewDay,cls:(n?'has':'')+(f?' full':''),lab:f?'sin horarios libres':(n?n+(n>1?' clases elegidas':' clase elegida'):'')}},
+  pick:d=>{viewDay=d;hint('');renderAll()}});
+
+function renderSlots(){
+  const box=$('#slots'), p=profe();
+  if(!viewDay){$('#slotsH').textContent='Horarios';box.innerHTML='<p class="sl-empty">Tocá un día del calendario para ver los horarios.</p>';return}
+  $('#slotsH').textContent=cap(fmtDay(fromIso(viewDay)));
+  const btn=h=>{const b=!!p&&busy(p,viewDay,h), on=picks.some(x=>x.d===viewDay&&x.h===h);
+    return '<button type="button" class="sl" data-h="'+h+'"'+(b?' disabled':'')+' aria-pressed="'+on+'">'+hl(h)+'<small>'+(b?'Reservado':on?'Elegido':RES_OK&&p?'Libre':'1 hora')+'</small></button>'};
+  box.innerHTML=[['Mañana',HORAS.filter(h=>h<13)],['Tarde',HORAS.filter(h=>h>=13)]].map(g=>
+    '<div class="sg" role="group" aria-label="'+g[0]+'"><span class="sgl">'+g[0]+'</span><div class="slots">'+g[1].map(btn).join('')+'</div></div>').join('');
 }
-form.addEventListener('change',e=>{const w=e.target.closest('#f-profe,#f-motivo,#f-nombre,#f-mail');if(w)w.classList.remove('bad');upd()});
+const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function renderPicks(){
+  const q=plan().q, n=picks.length;
+  $('#picksH').innerHTML=q===1?'Tu clase':'Tus clases <span>'+n+' de '+q+'</span>';
+  $('#plist').innerHTML=n?picks.map((x,i)=>'<span class="pk">'+shortDay(fromIso(x.d))+' · '+hl(x.h)+'<button type="button" data-i="'+i+'" aria-label="Sacar '+fmtDay(fromIso(x.d))+', '+hl(x.h)+'">'+XI+'</button></span>').join('')
+    :'<span class="pk-none">'+(q===1?'Todavía no elegiste día y horario.':'Todavía no elegiste ninguna clase.')+'</span>';
+  $('#pnote').textContent=q>1&&n&&n<q?(q-n===1?'La otra clase la podés coordinar después por mail.':'Las otras '+(q-n)+' clases las podés coordinar después por mail.'):'';
+}
+function upd(){
+  const p=profe(), P=plan(), n=picks.length;
+  $('#go').textContent=p?'Enviar pedido a '+whoTo(p)+' →':'Enviar pedido por mail →';
+  const parts=[];
+  if(p)parts.push((P.q===1?'Clase':P.n)+' con <b>'+who(p)+'</b>');
+  if(n)parts.push(P.q===1?'<b>'+fmtDay(fromIso(picks[0].d))+', '+hl(picks[0].h)+'</b>':'<b>'+n+' de '+P.q+'</b> clases elegidas');
+  $('#sum').innerHTML=parts.length?parts.join(' · '):'Elegí tu profe, tus clases y el horario para armar tu pedido.';
+  $('#price').innerHTML=P.q===1?'Clase online de 1 hora · <b>'+money(P.precio)+'</b>':P.n+' online · <b>'+money(P.precio)+'</b> ('+money(P.precio/P.q)+' la clase)';
+}
+function renderAll(){cal.draw();renderSlots();renderPicks();upd()}
+function reconcile(){
+  const p=profe(), q=plan().q;let msg='';
+  if(p){const b=picks.length;picks=picks.filter(x=>!busy(p,x.d,x.h));const k=b-picks.length;
+    if(k)msg=p===ANY?(k===1?'Sacamos un horario en el que ninguna de las dos está libre.':'Sacamos '+k+' horarios en los que ninguna de las dos está libre.')
+      :(k===1?'Sacamos un horario que no está libre con '+who(p)+'.':'Sacamos '+k+' horarios que no están libres con '+who(p)+'.')}
+  if(picks.length>q){picks=picks.slice(0,q);msg=q===1?'Te dejamos solo la primera clase que elegiste.':'Te dejamos las primeras '+q+' clases que elegiste.'}
+  hint(msg);
+}
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b||b.disabled)return;
+  const h=+b.dataset.h, i=picks.findIndex(x=>x.d===viewDay&&x.h===h), q=plan().q;
+  if(i>=0)picks.splice(i,1);
+  else if(q===1)picks=[{d:viewDay,h}];
+  else if(picks.length>=q){hint('Ya elegiste tus '+q+' clases. Sacá una para cambiarla.');return}
+  else picks.push({d:viewDay,h});
+  hint('');sortPicks();$('#f-dia').classList.remove('bad');renderAll();
+  const nb=$('#slots [data-h="'+h+'"]');if(nb)nb.focus()});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;picks.splice(+b.dataset.i,1);hint('');renderAll()});
+form.addEventListener('change',e=>{const w=e.target.closest('#f-profe,#f-motivo,#f-nombre,#f-mail');if(w)w.classList.remove('bad');
+  if(e.target.name==='profe'||e.target.name==='plan')reconcile();renderAll()});
 form.addEventListener('input',e=>{const w=e.target.closest('#f-nombre,#f-mail');if(w)w.classList.remove('bad')});
-$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=form.querySelector('[name="profe"][value="'+a.dataset.pick+'"]');r.checked=true;$('#f-profe').classList.remove('bad');upd()}));
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{form.querySelector('[name="profe"][value="'+a.dataset.pick+'"]').checked=true;$('#f-profe').classList.remove('bad');reconcile();renderAll()}));
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{form.querySelector('[name="plan"][value="'+a.dataset.plan+'"]').checked=true;reconcile();renderAll()}));
 
 let msg=null;
 function build(){
-  const p=val('profe'), P=PROFES[p], nombre=$('#nombre').value.trim(), mail=$('#mail').value.trim();
-  const motivo=val('motivo'), det=$('#detalle').value.trim(), temas=$('#temas').value.trim(), t=val('turno');
-  const subject='Clase con '+P.n+' · '+cap(fmtDay(sel))+' · '+nombre;
-  const L=['¡Hola '+P.n+'! Soy '+nombre+' y quiero reservar una clase.','',
-    'Día: '+cap(fmtDay(sel))+' de '+sel.getFullYear(),
-    'Horario que prefiero: '+(t||'a coordinar'),
-    'Motivo: '+motivo+(det?' – '+det:''),
-    'Temas: '+(temas||'te cuento cuando hablemos'),
-    'Mi mail: '+mail,'','¡Gracias!'];
-  return {p,to:mailOf(p),subject,body:L.join('\n'),nombre};
+  const p=profe(), P=plan(), one=P.q===1, nombre=$('#nombre').value.trim(), mail=$('#mail').value.trim();
+  const motivo=val('motivo'), det=$('#detalle').value.trim(), temas=$('#temas').value.trim();
+  const to=(p===ANY?['sofi','aylen']:[p]).map(mailOf).join(',');
+  const subject=one?'Clase con '+who(p)+' · '+cap(fmtDay(fromIso(picks[0].d)))+', '+hl(picks[0].h)+' · '+nombre:P.n+' con '+who(p)+' · '+nombre;
+  const L=['¡Hola '+whoTo(p)+'! Soy '+nombre+' y quiero reservar '+(one?'una clase':'el '+P.n.replace('Pack ','pack de '))+'.','',
+    ...(p===ANY?['Profe: cualquiera de las dos, la que esté libre']:[]),
+    'Plan: '+P.n+' ('+money(P.precio)+')',
+    'Modalidad: online',
+    one?'Día y horario:':'Clases que elegí ('+picks.length+' de '+P.q+'):'];
+  picks.forEach(x=>{const d=fromIso(x.d), fr=p===ANY&&RES_OK?['sofi','aylen'].filter(k=>!RES.has(key(k,x.d,x.h))):[];
+    L.push('• '+cap(fmtDay(d))+' de '+d.getFullYear()+' · '+hl(x.h)+(fr.length===1?' (libre: '+PROFES[fr[0]].n+')':''))});
+  if(!one&&picks.length<P.q)L.push(P.q-picks.length===1?'(La otra la coordinamos por mail.)':'(Las otras '+(P.q-picks.length)+' las coordinamos por mail.)');
+  L.push('','Motivo: '+motivo+(det?' – '+det:''),'Temas: '+(temas||'te cuento cuando hablemos'),'Mi mail: '+mail,'','¡Gracias!');
+  return {p,to,subject,body:L.join('\n'),nombre};
 }
 function check(){
   const bad=[];
-  if(!val('profe'))bad.push('#f-profe');
-  if(!sel)bad.push('#f-dia');
-  if(!$('#nombre').value.trim())bad.push('#f-nombre');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#mail').value.trim()))bad.push('#f-mail');
-  if(!val('motivo'))bad.push('#f-motivo');
-  $$('#f-profe,#f-dia,#f-nombre,#f-mail,#f-motivo').forEach(el=>el.classList.toggle('bad',bad.includes('#'+el.id)));
+  if(!profe())bad.push('f-profe');
+  if(!picks.length)bad.push('f-dia');
+  if(!$('#nombre').value.trim())bad.push('f-nombre');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#mail').value.trim()))bad.push('f-mail');
+  if(!val('motivo'))bad.push('f-motivo');
+  $$('#f-profe,#f-dia,#f-nombre,#f-mail,#f-motivo').forEach(el=>el.classList.toggle('bad',bad.includes(el.id)));
   return bad;
 }
 form.addEventListener('submit',e=>{e.preventDefault();
   const bad=check();
-  if(bad.length){const el=$(bad[0]);el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
-    const f=el.querySelector('input:not([type=radio]),.dd:not(:disabled),input');if(f)setTimeout(()=>f.focus({preventScroll:true}),RM?0:350);return}
+  if(bad.length){const el=$('#'+bad[0]);el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
+    const f=el.querySelector('input:not([type=radio]),.sl:not(:disabled),.dd:not(:disabled),input');if(f)setTimeout(()=>f.focus({preventScroll:true}),RM?0:350);return}
   msg=build();
   const mailto='mailto:'+msg.to+'?subject='+encodeURIComponent(msg.subject)+'&body='+encodeURIComponent(msg.body);
   const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(msg.to)+'&su='+encodeURIComponent(msg.subject)+'&body='+encodeURIComponent(msg.body);
-  $('#aMail').href=mailto;$('#aGmail').href=gmail;$('#toMail').textContent=msg.to;$('#copied').textContent='';
-  $('#doneT').textContent='¡Listo, '+msg.nombre+'! Tu pedido para '+PROFES[msg.p].n+' está armado';
-  $('#doneP').textContent='Se abrió tu mail con el mensaje listo: tocá «Enviar» y '+PROFES[msg.p].n+' te responde ahí para coordinar. Si no se abrió, usá uno de estos botones.';
+  $('#aMail').href=mailto;$('#aGmail').href=gmail;$('#toMail').textContent=msg.to.split(',').join(' y ');$('#copied').textContent='';
+  $('#doneT').textContent='¡Listo, '+msg.nombre+'! Tu pedido para '+whoTo(msg.p)+' está armado';
+  $('#doneP').textContent='Se abrió tu mail con el mensaje listo: tocá «Enviar» y '+(msg.p===ANY?'te responde la que esté libre':who(msg.p)+' te responde')+' ahí para confirmar. Si no se abrió, usá uno de estos botones.';
   form.classList.add('sent');
   $('#reservar').scrollIntoView({behavior:RM?'auto':'smooth'});
   $('#done').focus({preventScroll:true});
   try{location.href=mailto}catch(err){}
 });
 $('#aCopy').addEventListener('click',async()=>{if(!msg)return;
-  const txt='Para: '+msg.to+'\nAsunto: '+msg.subject+'\n\n'+msg.body;
+  const txt='Para: '+msg.to.split(',').join(', ')+'\nAsunto: '+msg.subject+'\n\n'+msg.body;
   let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   if(!ok){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
-  $('#copied').textContent=ok?'¡Copiado! Pegalo en un mail para '+msg.to+'.':'No se pudo copiar: escribile a '+msg.to+'.'});
-$('#again').addEventListener('click',()=>{form.reset();sel=null;msg=null;view=new Date(first.getFullYear(),first.getMonth(),1);cal();upd();form.classList.remove('sent');$('#f-profe').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
-upd();
+  $('#copied').textContent=ok?'¡Copiado! Pegalo en un mail para '+msg.to.split(',').join(' y ')+'.':'No se pudo copiar: escribile a '+msg.to.split(',').join(' y ')+'.'});
+$('#again').addEventListener('click',()=>{form.reset();picks=[];viewDay=null;msg=null;hint('');cal.go(first);renderAll();form.classList.remove('sent');$('#f-profe').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
+renderAll();
+/* lee la planilla al abrir la página y cada vez que se vuelve a la pestaña */
+const refresh=()=>loadRes().then(()=>{reconcile();renderAll()}).catch(()=>{});
+refresh();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!form.classList.contains('sent'))refresh()});
 })();
 </script>
 </body>
