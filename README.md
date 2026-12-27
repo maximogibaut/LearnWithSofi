@@ -21,8 +21,8 @@ sofi:{n:'Sofi',m:['sofi09-','live.com'], ...},
 aylen:{n:'Aylen',m:['ayluu.rod16','gmail.com'], ...}
 ```
 
-## Publicarla con GitHub Pages
+## Dónde está publicada
 
-1. En el repo, entrá a **Settings → Pages**.
-2. En **Source** elegí **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guardá.
-3. En un par de minutos queda en `https://maximogibaut.github.io/LearnWithSofi/`.
+La web está online en **https://maximogibaut.github.io/LearnWithSofi/**.
+
+GitHub Pages la publica desde la rama `gh-pages`, que tiene lo mismo que `main`. Cuando se cambie algo, hay que subirlo a las dos ramas. Si preferís usar una sola, en **Settings → Pages** cambiá la rama a `main` y después se puede borrar `gh-pages`.
