@@ -276,7 +276,7 @@ textarea.f{min-height:110px;resize:vertical}
 .slots-h{font-size:1.02rem;margin-bottom:12px}
 .sg+.sg{margin-top:14px}
 .sgl{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sl{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.95rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
 .sl small{font-weight:500;font-size:.72rem;color:var(--mut);margin-top:2px}
 .sl:not(:disabled):not([aria-pressed="true"]):hover{border-color:var(--vio-m);background:var(--vio-l)}
@@ -340,6 +340,9 @@ textarea.f{min-height:110px;resize:vertical}
   .fact svg{width:16px;height:16px}
   .cal-chip{display:none}
   .ctas .btn{flex:1 1 auto}
+}
+@media(max-width:560px){
+  .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:420px){
   .steps{grid-template-columns:minmax(0,1fr)}
@@ -468,7 +471,7 @@ textarea.f{min-height:110px;resize:vertical}
       </article>
     </div>
     <div class="hrs rv">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios: <b>de 9 a 12 h</b> y <b>de 15 a 17 h</b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horarios: <b>de 9 a 13 h</b> y <b>de 15 a 18 h</b></span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg>Clases <b>online</b> de 1 hora</span>
     </div>
   </div>
@@ -483,7 +486,7 @@ textarea.f{min-height:110px;resize:vertical}
     <div class="steps">
       <div class="st rv"><h3>Elegí tu profe</h3><p>Sofi, Aylen o la que esté libre.</p></div>
       <div class="st rv"><h3>Elegí cuántas clases</h3><p>Una clase suelta o un pack con descuento.</p></div>
-      <div class="st rv"><h3>Elegí día y horario</h3><p>En el calendario ves los horarios libres: de 9 a 12 h y de 15 a 17 h.</p></div>
+      <div class="st rv"><h3>Elegí día y horario</h3><p>En el calendario ves los horarios libres: de 9 a 13 h y de 15 a 18 h.</p></div>
       <div class="st rv"><h3>Seguimos por mail</h3><p>Contanos qué necesitás (por ejemplo «rindo en 2 semanas»). Tu pedido le llega a tu profe y ella te responde para confirmar.</p></div>
     </div>
   </div>
@@ -607,7 +610,7 @@ const PLANILLA='1yG5E3I5sMisb-9CDFsltkmjLHxIVFHZioZlpNyl7tNU';
 /* los mails van armados acá (así no quedan escritos tal cual en la página) */
 const PROFES={sofi:{n:'Sofi',m:['sofi09-','live.com']},aylen:{n:'Aylen',m:['ayluu.rod16','gmail.com']}};
 const PLANES={1:{n:'Una clase',q:1,precio:17000},4:{n:'Pack 4 clases',q:4,precio:60000},8:{n:'Pack 8 clases',q:8,precio:100000}};
-const HORAS=[9,10,11,15,16];   /* clases de 9 a 12 y de 15 a 17, de una hora */
+const HORAS=[9,10,11,12,15,16,17];   /* clases de 9 a 13 y de 15 a 18, de una hora */
 
 const mailOf=k=>PROFES[k].m.join('@');
 const ANY='cualquiera';
