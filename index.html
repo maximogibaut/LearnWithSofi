@@ -123,6 +123,13 @@ h2 em{font-style:normal;color:var(--vio)}
 .aylen .pill{background:var(--pink-l);color:var(--pink-d)}
 .pcard h3{font-size:1.4rem;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.2}
 .pcard p{color:var(--mut);font-size:.96rem}
+.marq{position:relative;overflow:hidden;padding:24px 0;background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff}
+.marq-t{display:flex;width:max-content;animation:marq 34s linear infinite}
+.marq-g{display:flex;align-items:center;flex:none}
+.marq span{padding:0 .55em;font-size:clamp(1.6rem,4.2vw,3.1rem);font-weight:700;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.marq i{flex:none;width:.5em;height:.5em;font-size:clamp(1.6rem,4.2vw,3.1rem);background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.marq i:nth-of-type(even){background:var(--pink-l)}
+@keyframes marq{to{transform:translateX(-50%)}}
 .strip{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 20px;background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff;font-size:.9rem;font-weight:500;line-height:1.35;text-align:center}
 .strip svg{width:18px;height:18px;flex:none}
 .strip b{font-weight:700}
@@ -229,6 +236,9 @@ textarea.f{min-height:110px;resize:vertical}
 .done .to{margin-top:22px;font-size:.92rem;color:var(--mut)}
 .done .to b{color:var(--ink);user-select:all}
 .done .again{margin-top:14px;font-weight:600;color:var(--vio);min-height:44px}
+.done.ok .acts,.done.ok .to,.done.ok .copied{display:none}
+.btn-p:disabled,.btn-p:disabled:hover{cursor:progress;opacity:.75;transform:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
 .copied{color:var(--vio-d);font-weight:600;font-size:.9rem;min-height:1.4em;margin-top:10px}
 
 /* pie */
@@ -353,6 +363,9 @@ textarea.f{min-height:110px;resize:vertical}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}
+  .marq-t{width:100%;justify-content:center}
+  .marq-g{flex:1 1 auto;flex-wrap:wrap;justify-content:center;row-gap:6px;padding:0 16px}
+  .marq-g+.marq-g,.marq-g>:nth-child(n+4){display:none}
 }
 </style>
 </head>
@@ -403,6 +416,11 @@ textarea.f{min-height:110px;resize:vertical}
     </div>
   </div>
 </section>
+
+<div class="marq">
+  <p class="sr">Todos los niveles · Para todas las edades</p>
+  <div class="marq-t" aria-hidden="true"><div class="marq-g"><span>Todos los niveles</span><i></i><span>Para todas las edades</span><i></i><span>Todos los niveles</span><i></i><span>Para todas las edades</span><i></i><span>Todos los niveles</span><i></i><span>Para todas las edades</span><i></i></div><div class="marq-g"><span>Todos los niveles</span><i></i><span>Para todas las edades</span><i></i><span>Todos los niveles</span><i></i><span>Para todas las edades</span><i></i><span>Todos los niveles</span><i></i><span>Para todas las edades</span><i></i></div></div>
+</div>
 
 <section class="sec alt" id="profes">
   <div class="wrap">
@@ -566,8 +584,9 @@ textarea.f{min-height:110px;resize:vertical}
           <p class="sum" id="sum" aria-live="polite">Elegí tu profe, tus clases y el horario para armar tu pedido.</p>
           <p class="pr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg><span id="price">Clase online de 1 hora · <b>$17.000</b></span></p>
         </div>
-        <button type="submit" class="btn btn-p" id="go">Enviar pedido por mail →</button>
-        <p class="note2">Se abre tu mail con el mensaje listo: solo tocás «Enviar».</p>
+        <button type="submit" class="btn btn-p" id="go">Enviar pedido →</button>
+        <p class="note2">Tu pedido le llega directo a tu profe y te responde a tu mail para confirmar.</p>
+        <input class="hp" type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
 
       <div class="box done" id="done" tabindex="-1">
@@ -613,6 +632,8 @@ const PLANES={1:{n:'Una clase',q:1,precio:17000},4:{n:'Pack 4 clases',q:4,precio
 const HORAS=[9,10,11,12,15,16,17];   /* clases de 9 a 13 y de 15 a 18, de una hora */
 
 const mailOf=k=>PROFES[k].m.join('@');
+const ENVIO='https://formsubmit.co/ajax/';   /* manda el pedido al mail de la profe sin abrir el mail del alumno */
+let sending=false;
 const ANY='cualquiera';
 const who=p=>p===ANY?'Sofi o Aylen':PROFES[p].n;
 const whoTo=p=>p===ANY?'Sofi y Aylen':PROFES[p].n;   /* a quién le llega el mail */
@@ -733,7 +754,7 @@ function renderPicks(){
 }
 function upd(){
   const p=profe(), P=plan(), n=picks.length;
-  $('#go').textContent=p?'Enviar pedido a '+whoTo(p)+' →':'Enviar pedido por mail →';
+  if(!sending)$('#go').textContent=p?'Enviar pedido a '+whoTo(p)+' →':'Enviar pedido →';
   const parts=[];
   if(p)parts.push((P.q===1?'Clase':P.n)+' con <b>'+who(p)+'</b>');
   if(n)parts.push(P.q===1?'<b>'+fmtDay(fromIso(picks[0].d))+', '+hl(picks[0].h)+'</b>':'<b>'+n+' de '+P.q+'</b> clases elegidas');
@@ -775,11 +796,19 @@ function build(){
     'Plan: '+P.n+' ('+money(P.precio)+')',
     'Modalidad: online',
     one?'Día y horario:':'Clases que elegí ('+picks.length+' de '+P.q+'):'];
-  picks.forEach(x=>{const d=fromIso(x.d), fr=p===ANY&&RES_OK?['sofi','aylen'].filter(k=>!RES.has(key(k,x.d,x.h))):[];
-    L.push('• '+cap(fmtDay(d))+' de '+d.getFullYear()+' · '+hl(x.h)+(fr.length===1?' (libre: '+PROFES[fr[0]].n+')':''))});
-  if(!one&&picks.length<P.q)L.push(P.q-picks.length===1?'(La otra la coordinamos por mail.)':'(Las otras '+(P.q-picks.length)+' las coordinamos por mail.)');
+  const cl=picks.map(x=>{const d=fromIso(x.d), fr=p===ANY&&RES_OK?['sofi','aylen'].filter(k=>!RES.has(key(k,x.d,x.h))):[];
+    return cap(fmtDay(d))+' de '+d.getFullYear()+' · '+hl(x.h)+(fr.length===1?' (libre: '+PROFES[fr[0]].n+')':'')});
+  cl.forEach(c=>L.push('• '+c));
+  const resto=!one&&picks.length<P.q?(P.q-picks.length===1?'(La otra la coordinamos por mail.)':'(Las otras '+(P.q-picks.length)+' las coordinamos por mail.)'):'';
+  if(resto)L.push(resto);
   L.push('','Motivo: '+motivo+(det?' – '+det:''),'Temas: '+(temas||'te cuento cuando hablemos'),'Mi mail: '+mail,'','¡Gracias!');
-  return {p,to,subject,body:L.join('\n'),nombre};
+  const tl=to.split(','), data={_subject:subject,_template:'table',_captcha:'false',_replyto:mail,_honey:$('#hp').value};
+  if(tl.length>1)data._cc=tl.slice(1).join(',');
+  Object.assign(data,{Nombre:nombre,email:mail,Profe:p===ANY?'Cualquiera de las dos (la que esté libre)':who(p),Plan:P.n+' ('+money(P.precio)+')',Modalidad:'Online'});
+  if(one)data['Día y horario']=cl[0];else cl.forEach((c,i)=>data['Clase '+(i+1)]=c);
+  if(resto)data['Las demás']=resto.slice(1,-1);
+  Object.assign(data,{Motivo:motivo+(det?' – '+det:''),Temas:temas||'—'});
+  return {p,to,subject,body:L.join('\n'),nombre,mail,data};
 }
 function check(){
   const bad=[];
@@ -791,7 +820,15 @@ function check(){
   $$('#f-profe,#f-dia,#f-nombre,#f-mail,#f-motivo').forEach(el=>el.classList.toggle('bad',bad.includes(el.id)));
   return bad;
 }
-form.addEventListener('submit',e=>{e.preventDefault();
+async function sendWeb(m){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await fetch(ENVIO+m.to.split(',')[0],{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(m.data),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    return r.ok&&String(j.success)==='true';
+  }catch(err){return false}finally{clearTimeout(t)}
+}
+form.addEventListener('submit',async e=>{e.preventDefault();
+  if(sending)return;
   const bad=check();
   if(bad.length){const el=$('#'+bad[0]);el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
     const f=el.querySelector('input:not([type=radio]),.sl:not(:disabled),.dd:not(:disabled),input');if(f)setTimeout(()=>f.focus({preventScroll:true}),RM?0:350);return}
@@ -799,12 +836,17 @@ form.addEventListener('submit',e=>{e.preventDefault();
   const mailto='mailto:'+msg.to+'?subject='+encodeURIComponent(msg.subject)+'&body='+encodeURIComponent(msg.body);
   const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(msg.to)+'&su='+encodeURIComponent(msg.subject)+'&body='+encodeURIComponent(msg.body);
   $('#aMail').href=mailto;$('#aGmail').href=gmail;$('#toMail').textContent=msg.to.split(',').join(' y ');$('#copied').textContent='';
-  $('#doneT').textContent='¡Listo, '+msg.nombre+'! Tu pedido para '+whoTo(msg.p)+' está armado';
-  $('#doneP').textContent='Se abrió tu mail con el mensaje listo: tocá «Enviar» y '+(msg.p===ANY?'te responde la que esté libre':who(msg.p)+' te responde')+' ahí para confirmar. Si no se abrió, usá uno de estos botones.';
+  const go=$('#go');sending=true;go.disabled=true;go.setAttribute('aria-busy','true');go.textContent='Enviando tu pedido…';
+  const ok=await sendWeb(msg);
+  sending=false;go.disabled=false;go.removeAttribute('aria-busy');upd();
+  $('#done').classList.toggle('ok',ok);
+  if(ok){$('#doneT').textContent='¡Listo, '+msg.nombre+'! Tu pedido le llegó a '+whoTo(msg.p);
+    $('#doneP').textContent=(msg.p===ANY?'La que esté libre':who(msg.p))+' te va a escribir a '+msg.mail+' para confirmar la clase. Si no ves su mail, fijate en la carpeta de spam.'}
+  else{$('#doneT').textContent=msg.nombre+', tu pedido no se pudo enviar desde la web';
+    $('#doneP').textContent='Mandáselo a '+whoTo(msg.p)+' desde tu mail con uno de estos botones: el mensaje ya está escrito.'}
   form.classList.add('sent');
   $('#reservar').scrollIntoView({behavior:RM?'auto':'smooth'});
   $('#done').focus({preventScroll:true});
-  try{location.href=mailto}catch(err){}
 });
 $('#aCopy').addEventListener('click',async()=>{if(!msg)return;
   const txt='Para: '+msg.to.split(',').join(', ')+'\nAsunto: '+msg.subject+'\n\n'+msg.body;

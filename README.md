@@ -2,7 +2,7 @@
 
 Web de clases particulares de inglés 100% online con Sofi y Aylen.
 
-Quien entra elige la profe (Sofi, Aylen o «cualquiera», la que esté libre), cuántas clases quiere (una clase o un pack) y el día y horario en el calendario (los horarios ya reservados aparecen tachados). Después cuenta para qué quiere la clase (por ejemplo «rindo en 2 semanas») y qué temas quiere ver. Al enviar, se le abre su mail con el mensaje listo y dirigido a esa profe (con «cualquiera», a las dos): lo manda y la conversación sigue por mail, donde la profe le confirma si el horario está libre. Si no se le abre el mail, tiene un botón para abrirlo en Gmail y otro para copiar el mensaje.
+Quien entra elige la profe (Sofi, Aylen o «cualquiera», la que esté libre), cuántas clases quiere (una clase o un pack) y el día y horario en el calendario (los horarios ya reservados aparecen tachados). Después cuenta para qué quiere la clase (por ejemplo «rindo en 2 semanas») y qué temas quiere ver. Al tocar «Enviar pedido», la web le manda el pedido a esa profe (con «cualquiera», a las dos) sin abrir el mail de quien reserva. La profe recibe un mail con todos los datos y, con «Responder», le escribe directo al alumno para confirmar. Si el envío falla, la web le muestra botones para mandar el mismo pedido desde su mail, desde Gmail o copiándolo.
 
 - **Precios:** una clase $17.000, pack de 4 clases $60.000 y pack de 8 clases $100.000. Están en `index.html`, en el bloque `PLANES` y en la sección «precios».
 - **Horarios:** clases de una hora de 9 a 13 h y de 15 a 18 h (bloque `HORAS`).
@@ -23,6 +23,10 @@ Los mails están en `index.html`, en el bloque `PROFES`. Van partidos en dos (an
 sofi:{n:'Sofi',m:['sofi09-','live.com'], ...},
 aylen:{n:'Aylen',m:['ayluu.rod16','gmail.com'], ...}
 ```
+
+## Cómo llegan los pedidos (FormSubmit)
+
+Los pedidos se mandan con [FormSubmit](https://formsubmit.co), un servicio gratis que no pide cuenta (constante `ENVIO` en `index.html`). La primera vez que llega un pedido para una profe, FormSubmit le manda a esa profe un mail «Activate Form»: tiene que tocar el botón una sola vez. Hasta que lo active, la web le muestra al alumno los botones para mandar el pedido desde su mail, así no se pierde.
 
 ## Horarios reservados (Google Sheets)
 
