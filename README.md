@@ -24,6 +24,14 @@ sofi:{n:'Sofi',m:['sofi09-','live.com'], ...},
 aylen:{n:'Aylen',m:['ayluu.rod16','gmail.com'], ...}
 ```
 
+## Panel de profes
+
+En el pie de la web está el link «Acceso profes», que abre `panel.html`. Ahí Sofi y Aylen entran con su usuario y contraseña, eligen un día y tocan los horarios que ya quedaron reservados (o «todo el día»). El panel los guarda en la pestaña «Reservas» de la planilla, así que la web los muestra tachados. Tocando de nuevo un horario reservado, se libera.
+
+El panel habla con un programa de Apps Script pegado en la planilla (`apps-script/panel-profes.gs`). Ese programa revisa la contraseña, y después de 5 intentos mal hace esperar 30 minutos. Las contraseñas van solo en la copia del programa que está en la planilla (en este archivo dicen `__CLAVE_SOFI__` y `__CLAVE_AYLU__`): nunca las subas a este repositorio, porque es público.
+
+Para instalarlo: en la planilla, Extensiones → Apps Script → pegar el programa con las contraseñas → Implementar → Nueva implementación → App web, «Ejecutar como: yo» y «Quién tiene acceso: cualquier usuario». La URL que termina en `/exec` va en `panel.html`, en `const API`.
+
 ## Cómo llegan los pedidos (FormSubmit)
 
 Los pedidos se mandan con [FormSubmit](https://formsubmit.co), un servicio gratis que no pide cuenta (constante `ENVIO` en `index.html`). La primera vez que llega un pedido para una profe, FormSubmit le manda a esa profe un mail «Activate Form»: tiene que tocar el botón una sola vez. Hasta que lo active, la web le muestra al alumno los botones para mandar el pedido desde su mail, así no se pierde.
