@@ -237,6 +237,18 @@ textarea.f{min-height:110px;resize:vertical}
 .done .to b{color:var(--ink);user-select:all}
 .done .again{margin-top:14px;font-weight:600;color:var(--vio);min-height:44px}
 .done.ok .acts,.done.ok .to,.done.ok .copied{display:none}
+.done .ic{position:relative}
+.done .ic .ck,.done.ok .ic .env{display:none}
+.done.ok .ic .ck{display:block;width:40px;height:40px}
+.done.ok .ic{animation:ck-pop .55s cubic-bezier(.2,1.5,.45,1) both}
+.done.ok .ic .ck path{stroke-dasharray:22;stroke-dashoffset:22;animation:ck-draw .42s .32s cubic-bezier(.65,0,.35,1) forwards}
+.done.ok .ic::before,.done.ok .ic::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--pink);opacity:0;animation:ck-ring .9s .3s ease-out forwards}
+.done.ok .ic::after{border-color:var(--vio);animation-delay:.45s}
+.done.ok h3,.done.ok p{animation:ck-up .5s .5s ease-out both}
+@keyframes ck-pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ck-draw{to{stroke-dashoffset:0}}
+@keyframes ck-ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes ck-up{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 .btn-p:disabled,.btn-p:disabled:hover{cursor:progress;opacity:.75;transform:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
 .copied{color:var(--vio-d);font-weight:600;font-size:.9rem;min-height:1.4em;margin-top:10px}
@@ -363,6 +375,7 @@ textarea.f{min-height:110px;resize:vertical}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}
+  .done.ok .ic .ck path{stroke-dashoffset:0}
   .marq-t{width:100%;justify-content:center}
   .marq-g{flex:1 1 auto;flex-wrap:wrap;justify-content:center;row-gap:6px;padding:0 16px}
   .marq-g+.marq-g,.marq-g>:nth-child(n+4){display:none}
@@ -590,7 +603,7 @@ textarea.f{min-height:110px;resize:vertical}
       </div>
 
       <div class="box done" id="done" tabindex="-1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <div class="ic"><svg class="env" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3 id="doneT">¡Tu pedido está listo!</h3>
         <p id="doneP"></p>
         <div class="acts">
